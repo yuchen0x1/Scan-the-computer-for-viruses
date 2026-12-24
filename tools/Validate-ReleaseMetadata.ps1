@@ -41,7 +41,7 @@ $iss = Read-Text 'installer/PcSecurityCenter.iss'
 Assert-Match 'Inno Setup fallback' $iss ('#define\s+AppVersion\s+"' + [regex]::Escape($version) + '"')
 
 $readme = Read-Text 'README.md'
-Assert-Match 'README current heading' $readme ("(?m)^###\s+v$([regex]::Escape($version))\s*[（(]")
+Assert-Match 'README current release' $readme ("(?m)^\*\*\[v$([regex]::Escape($version))\]\(https://github\.com/yuchen0x1/Scan-the-computer-for-viruses/releases/tag/v$([regex]::Escape($version))\)\*\*")
 Assert-Match 'README release link' $readme ("releases/tag/v$([regex]::Escape($version))")
 Assert-Match 'README setup artifact' $readme ("PcSecurityCenter-Setup-$([regex]::Escape($version))\.exe")
 Assert-Match 'README portable artifact' $readme ("PcSecurityCenter-Portable-$([regex]::Escape($version))\.zip")
